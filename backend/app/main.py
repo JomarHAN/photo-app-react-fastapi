@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, Base
+from . import models  # Import models so Base.metadata knows about them
 
 # Create tables (for development - use Alembic in t production)
 Base.metadata.create_all(bind=engine)

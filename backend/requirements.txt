@@ -10,3 +10,4 @@ python-dotenv==1.0.0
 alembic==1.12.1
 pydantic==2.5.0
 pydantic-settings==2.1.0
+sqlite-web
