@@ -102,17 +102,90 @@ def create_post(
     return db_post
 
 
-def get_posts(db: Session, skip: int = 0, limit: int = 20) -> List[models.Post]:
-    """Get paginated posts"""
-    return (
-        db.query(models.Post)
-        .order_by(models.Post.created_at.desc())
-        .offset(skip)
-        .limit(limit)
-        .all()
-    )
+def get_posts(
+    db: Session, skip: int = 0, limit: int = 20, user_id: Optional[int] = None
+) -> List[models.Post]:
+    """Get paginated posts, optionally filtered by user"""
+    query = db.query(models.Post)
+
+    if user_id:
+        query = query.filter(models.Post.user_id == user_id)
+
+    return query.order_by(models.Post.created_at.desc()).offset(skip).limit(limit).all()
 
 
 def get_post_by_id(db: Session, post_id: int) -> Optional[models.Post]:
     """Get single post by ID"""
     return db.query(models.Post).filter(models.Post.id == post_id).first()
+
+
+def update_post(
+    db: Session, post_id: int, post_update: schemas.PostUpdate
+) -> Optional[models.Post]:
+    """Update post caption"""
+    db_post = get_post_by_id(db, post_id)
+
+    if not db_post:
+        return None
+
+    update_data = post_update.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(db_post, field, value)
+
+    db.commit()
+    db.refresh(db_post)
+
+    return db_post
+
+
+def delete_post(db: Session, post_id: int) -> Optional[models.Post]:
+    """Delete a post and return it (for S3 cleanup)"""
+    db_post = get_post_by_id(db, post_id)
+
+    if not db_post:
+        return None
+
+    db.delete(db_post)
+    db.commit()
+
+    return db_post
+
+
+def get_posts_count(db: Session) -> int:
+    """Get total number of posts"""
+    return db.query(models.Post).count()
+
+
+def like_post(db: Session, post_id: int, user: models.User) -> bool:
+    """Like a post (return True if liked, False if already liked)"""
+    post = get_post_by_id(db, post_id)
+
+    if not post:
+        return False
+
+    # Check if already liked
+    if user in post.liked_by:
+        return False
+
+    post.liked_by.append(user)
+    db.commit()
+
+    return True
+
+
+def unlike_post(db: Session, post_id: int, user: models.User) -> bool:
+    """Unlike a post (return True if unliked, False if not liked)"""
+    post = get_post_by_id(db, post_id)
+
+    if not post:
+        return False
+
+    # Check if liked
+    if user in post.liked_by:
+        return False
+
+    post.liked_by.remove(user)
+    db.commit()
+
+    return True
