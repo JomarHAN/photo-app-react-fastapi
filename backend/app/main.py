@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import auth, users, posts
+from .routers import auth, users, posts, comments
 from .database import engine, Base
 from . import models  # Import models so Base.metadata knows about them
 
@@ -27,6 +27,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(posts.router)
+app.include_router(comments.router)
 
 
 @app.get("/")

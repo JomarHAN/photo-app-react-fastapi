@@ -189,3 +189,78 @@ def unlike_post(db: Session, post_id: int, user: models.User) -> bool:
     db.commit()
 
     return True
+
+
+# ============ COMMENTS CRUD OPERATIONS ============
+
+
+def create_comment(
+    db: Session, comment: schemas.CommentCreate, user_id: int
+) -> models.Comment:
+    """Create a new comment on a post"""
+    db_comment = models.Comment(
+        content=comment.content, post_id=comment.post_id, user_id=user_id
+    )
+
+    db.add(db_comment)
+    db.commit()
+    db.refresh(db_comment)
+
+    return db_comment
+
+
+def get_comments_by_post(
+    db: Session, post_id: int, skip: int = 0, limit: int = 50
+) -> List[models.Comment]:
+    """Get comments for a specific post"""
+    return (
+        db.query(models.Comment)
+        .filter(models.Comment.post_id == post_id)
+        .order_by(models.Comment.created_at.asc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
+
+
+def get_comment_by_id(db: Session, comment_id: int) -> Optional[models.Comment]:
+    """Get a single comment by ID"""
+    return db.query(models.Comment).filter(models.Comment.id == comment_id).first()
+
+
+def update_comment(
+    db: Session, comment_id: int, comment_update: schemas.CommentUpdate
+) -> Optional[models.Comment]:
+    """Update a comment"""
+    db_comment = get_comment_by_id(db, comment_id)
+
+    if not db_comment:
+        return None
+
+    update_data = comment_update.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(db_comment, field, value)
+
+    db.commit()
+    db.refresh(db_comment)
+
+    return db_comment
+
+
+def delete_comment(db: Session, comment_id: int) -> bool:
+    """Delete a comment"""
+    db_comment = get_comment_by_id(comment_id)
+
+    if not db_comment:
+        return False
+
+    db.delete(db_comment)
+    db.commit()
+
+    return True
+
+
+def get_comments_count_by_post(db: Session, post_id: int) -> int:
+    """Get total number of comments for a post"""
+    return db.query(models.Comment).filter(models.Comment.post_id == post_id).count()
