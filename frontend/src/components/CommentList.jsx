@@ -52,8 +52,8 @@ export default function CommentList({postId}){
           <div className="space-y-2 mb-3 max-h-64 overflow-y-auto">
             {comments.map((comment) => (
               <div key={comment.id} className="flex justify-between items-start">
-                <p className="text-sm">
-                  <span className="font-semibold mr-2">{comment.author.username}</span>
+                <p className="text-sm text-gray-700">
+                  <span className="mr-2 text-gray-900 font-bold">{comment.author.username}:</span>
                   {comment.content}
                 </p>
                 {user?.id === comment.user_id && (
