@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { login } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -64,7 +64,7 @@ export default function Login() {
               name="username"
               type="text"
               required
-              className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
               placeholder="Username"
               value={formData.username}
               onChange={handleChange}
@@ -74,7 +74,7 @@ export default function Login() {
               name="password"
               type="password"
               required
-              className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
               placeholder="Password"
               value={formData.password}
               onChange={handleChange}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/useAuth";
 import { deletePost, likePost, unlikePost } from "../services/api";
+import CommentList from "./CommentList";
 
 export default function PostCard({post, onDelete}){
     const {user} = useAuth()

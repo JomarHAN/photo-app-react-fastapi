@@ -1,9 +1,9 @@
-import { createContext, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { getCurrentUser } from "../services/api"
+import { AuthContext } from "./useAuth"
 
-const AuthContext = createContext(null)
 
-export const AuthProvider = ({children}) => {
+export function AuthProvider({children}) {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
 

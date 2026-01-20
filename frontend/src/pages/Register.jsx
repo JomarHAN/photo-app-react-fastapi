@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { register } from "../services/api"
 
 export default function Register() {
@@ -52,7 +52,7 @@ export default function Register() {
                   name="username"
                   type="text"
                   required
-                  className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Username"
                   value={formData.username}
                   onChange={handleChange}
@@ -62,7 +62,7 @@ export default function Register() {
                   name="email"
                   type="email"
                   required
-                  className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Email address"
                   value={formData.email}
                   onChange={handleChange}
@@ -71,7 +71,7 @@ export default function Register() {
                 <input
                   name="full_name"
                   type="text"
-                  className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Full Name (optional)"
                   value={formData.full_name}
                   onChange={handleChange}
@@ -81,7 +81,7 @@ export default function Register() {
                   name="password"
                   type="password"
                   required
-                  className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none rounded relative block w-full px-3 py-2 bg-gray-50 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Password (min 8 chars, uppercase, lowercase, digit)"
                   value={formData.password}
                   onChange={handleChange}
